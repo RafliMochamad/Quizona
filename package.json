@@ -1,0 +1,26 @@
+{
+  "name": "quizora",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Quizora - interactive quiz platform with live multiplayer games",
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix client install && npm run db:push && npm run db:seed",
+    "db:start": "npm --prefix server run db:start",
+    "db:push": "npm --prefix server run db:push",
+    "db:deploy": "prisma db push --skip-generate --schema prisma/schema.prisma",
+    "db:seed": "npm --prefix server run db:seed",
+    "prisma:generate": "prisma generate --schema prisma/schema.prisma",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm run prisma:generate && npm --prefix server run build && npm --prefix client run build && npm run db:deploy",
+    "start": "npm --prefix server run start",
+    "dev": "concurrently -n db,server,client -c magenta,cyan,green \"npm run db:start\" \"npm run dev:server\" \"npm run dev:client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prisma": "^6.5.0"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.5.0"
+  }
+}
